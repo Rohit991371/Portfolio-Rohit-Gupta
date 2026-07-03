@@ -244,10 +244,9 @@ function loadMediumFeed() {
       const grid = document.getElementById('blogGrid');
       grid.innerHTML =
         '<div class="blog-empty"><i class="fab fa-medium"></i>' +
-        '<p>Couldn\'t load articles right now. ' +
-        '<a href="https://medium.com/@' +
+        '<p><a href="https://medium.com/@' +
         MEDIUM_USERNAME +
-        '" target="_blank" style="color:var(--primary-blue)">Read them on Medium</a>.</p></div>';
+        '" target="_blank" style="color:var(--primary-blue)">Read them on Medium</a></p></div>';
     });
 }
 
