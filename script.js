@@ -35,113 +35,65 @@ function topFunction() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ─── Smooth scroll for anchor links ────────────────────────────────────────── */
-document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+/* ─── Section reveal ─────────────────────────────────────────────────────────── */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealer.unobserve(entry.target);
+      }
+    });
   });
-});
-
-/* ─── Intersection Observer — scroll animations ──────────────────────────────── */
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px',
-};
-
-const observer = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-      observer.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
-
-function initScrollAnimations() {
-  document.querySelectorAll(
-    '.project-card, .experience-item, .skill-category, .certificate-card, .blog-card'
-  ).forEach(function (el) {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    observer.observe(el);
+  document.querySelectorAll('.section > .container').forEach(function (el) {
+    el.classList.add('reveal');
+    revealer.observe(el);
   });
 }
+
+/* ─── Active section in navigation ───────────────────────────────────────────── */
+const navAnchors = document.querySelectorAll('.nav-links a');
+function updateActiveLink() {
+  let current = 'home';
+  document.querySelectorAll('section[id]').forEach(function (section) {
+    if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = 'contact';
+  navAnchors.forEach(function (a) {
+    const on = a.getAttribute('href') === '#' + current;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateActiveLink, { passive: true });
+updateActiveLink();
 
 /* ─── Mobile menu ────────────────────────────────────────────────────────────── */
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const navLinks = document.querySelector('.nav-links');
-let mobileMenuOpen = false;
 
-mobileMenuBtn.addEventListener('click', function () {
-  mobileMenuOpen = !mobileMenuOpen;
-  if (mobileMenuOpen) {
-    navLinks.classList.add('mobile', 'active');
-    this.innerHTML = '<i class="fas fa-times"></i>';
-    document.body.style.overflow = 'hidden';
-  } else {
-    navLinks.classList.remove('mobile', 'active');
-    this.innerHTML = '<i class="fas fa-bars"></i>';
-    document.body.style.overflow = '';
-  }
-});
-
-document.querySelectorAll('.nav-links a').forEach(function (link) {
-  link.addEventListener('click', function () {
-    if (window.innerWidth <= 768) {
-      navLinks.classList.remove('mobile', 'active');
-      mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-      document.body.style.overflow = '';
-      mobileMenuOpen = false;
-    }
-  });
-});
-
-document.addEventListener('click', function (e) {
-  if (mobileMenuOpen && !navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-    navLinks.classList.remove('mobile', 'active');
-    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-    document.body.style.overflow = '';
-    mobileMenuOpen = false;
-  }
-});
-
-window.addEventListener('resize', function () {
-  if (window.innerWidth > 768) {
-    navLinks.classList.remove('mobile', 'active');
-    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-    document.body.style.overflow = '';
-    mobileMenuOpen = false;
-  }
-});
-
-/* ─── Particles (hero background) ───────────────────────────────────────────── */
-function createParticles() {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  const isMobile = window.innerWidth <= 768;
-  const particleCount = isMobile ? 5 : 18;
-
-  const container = document.createElement('div');
-  container.style.cssText =
-    'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
-
-  for (let i = 0; i < particleCount; i++) {
-    const p = document.createElement('div');
-    p.style.cssText =
-      'position:absolute;width:2px;height:2px;background:rgba(37,99,235,0.18);border-radius:50%;' +
-      'left:' + (Math.random() * 100) + '%;' +
-      'top:' + (Math.random() * 100) + '%;' +
-      'animation:particleFloat ' + (Math.random() * 6 + 4) + 's infinite linear;';
-    container.appendChild(p);
-  }
-  hero.appendChild(container);
+function setMenu(open) {
+  navLinks.classList.toggle('active', open);
+  mobileMenuBtn.setAttribute('aria-expanded', String(open));
+  mobileMenuBtn.innerHTML = '<i class="fas fa-' + (open ? 'times' : 'bars') + '"></i>';
 }
+setMenu(false);
+
+mobileMenuBtn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  setMenu(!navLinks.classList.contains('active'));
+});
+document.addEventListener('click', function (e) {
+  if (!navLinks.contains(e.target) || e.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+    setMenu(false);
+    mobileMenuBtn.focus();
+  }
+});
 
 /* ─── Medium RSS feed ────────────────────────────────────────────────────────── */
 /**
@@ -178,7 +130,7 @@ function renderBlogCards(items) {
       '<div class="blog-empty"><i class="fab fa-medium"></i>' +
       '<p>No articles found. <a href="https://medium.com/@' +
       MEDIUM_USERNAME +
-      '" target="_blank" style="color:var(--primary-blue)">Visit Medium</a> to read my latest posts.</p></div>';
+      '" target="_blank" style="color:var(--accent)">Visit Medium</a> to read my latest posts.</p></div>';
     return;
   }
 
@@ -208,13 +160,6 @@ function renderBlogCards(items) {
     })
     .join('');
 
-  // Re-observe blog cards for scroll animation
-  document.querySelectorAll('.blog-card').forEach(function (el) {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    observer.observe(el);
-  });
 }
 
 function loadMediumFeed() {
@@ -236,7 +181,7 @@ function loadMediumFeed() {
         '<div class="blog-empty"><i class="fab fa-medium"></i>' +
         '<p><a href="https://medium.com/@' +
         MEDIUM_USERNAME +
-        '" target="_blank" style="color:var(--primary-blue)">Read them on Medium</a></p></div>';
+        '" target="_blank" style="color:var(--accent)">Read them on Medium</a></p></div>';
     });
 }
 
@@ -252,7 +197,7 @@ document.getElementById('contactForm').addEventListener('submit', function (even
     .then(
       function () {
         btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
-        btn.style.background = '#059669';
+        btn.style.background = '#4ade80';
         document.getElementById('contactForm').reset();
         setTimeout(function () {
           btn.disabled = false;
@@ -268,65 +213,5 @@ document.getElementById('contactForm').addEventListener('submit', function (even
     );
 });
 
-/* ─── Skills animation ───────────────────────────────────────────────────────── */
-const skillsSection = document.querySelector('.skills');
-const skillsObserver = new IntersectionObserver(
-  function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        document.querySelectorAll('.skill-item').forEach(function (skill, index) {
-          setTimeout(function () {
-            skill.style.animation = 'fadeInUp 0.4s ease-out forwards';
-          }, index * 60);
-        });
-        skillsObserver.disconnect();
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
-
-if (skillsSection) skillsObserver.observe(skillsSection);
-
-/* ─── Adjust animations for tiny screens ─────────────────────────────────────── */
-function adjustAnimationsForDevice() {
-  if (window.innerWidth <= 480) {
-    document
-      .querySelectorAll('.hero-content h1, .hero-content p, .hero-buttons, .profile-links, .hero-eyebrow')
-      .forEach(function (el) {
-        el.style.animation = 'none';
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-  }
-}
-
-/* ─── Inject keyframes (particle float + spin) ───────────────────────────────── */
-(function injectKeyframes() {
-  const s = document.createElement('style');
-  s.textContent = [
-    '@keyframes particleFloat{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(-220px) rotate(360deg);opacity:0}}',
-    '@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}',
-  ].join('');
-  document.head.appendChild(s);
-})();
-
-/* ─── Init on DOM ready ──────────────────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', function () {
-  initScrollAnimations();
-  adjustAnimationsForDevice();
-  loadMediumFeed();
-
-  setTimeout(createParticles, 400);
-
-  console.log(
-    '%c🚀 Rohit Gupta — Portfolio',
-    'color:#2563EB;font-size:16px;font-weight:bold;'
-  );
-  console.log(
-    '%cGitHub: https://github.com/Rohit991371  |  LinkedIn: https://www.linkedin.com/in/rohitgupta1604/',
-    'color:#6b7280;font-size:12px;'
-  );
-});
-
-window.addEventListener('resize', adjustAnimationsForDevice, { passive: true });
+/* ─── Init ───────────────────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', loadMediumFeed);
