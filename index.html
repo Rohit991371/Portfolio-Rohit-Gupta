@@ -22,8 +22,10 @@
     <meta name="twitter:title" content="Rohit Gupta | AI Engineer &amp; Software Developer">
     <meta name="twitter:description" content="Explore Rohit Gupta's portfolio featuring AI engineering, multi-agent systems, data engineering, machine learning projects and research.">
 
+    <meta name="theme-color" content="#0b0d12">
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -72,7 +74,7 @@
                 </div>
             </div>
             <div class="hero-image">
-                <img src="assets/Rohit3.jpg" alt="Rohit Gupta — AI/ML Engineer" class="profile-img">
+                <img src="assets/Rohit3.jpg" alt="Rohit Gupta — AI/ML Engineer" class="profile-img" width="964" height="1280">
             </div>
         </div>
     </section>
@@ -81,15 +83,26 @@
     <section class="section about" id="about">
         <div class="container">
             <h2 class="section-title">About Me</h2>
-            <div class="about-summary">
-                <p>I'm a Computer Science graduate focused on building practical AI systems and data-driven applications. My experience spans multi-agent architectures, machine learning, data engineering and analytics, including work at Viasat and IIT Gandhinagar. I enjoy solving complex problems and turning ideas into reliable, usable solutions.</p>
-                <ul class="snapshot">
-                    <li>Computer Science Engineering</li>
-                    <li>Viasat internship</li>
-                    <li>IIT Gandhinagar research</li>
-                    <li>IEEE publication</li>
-                    <li>AI and data engineering</li>
-                </ul>
+            <div class="bento">
+                <div class="tile tile-main">
+                    <p>I'm a Computer Science graduate focused on building practical AI systems and data-driven applications. My experience spans multi-agent architectures, machine learning, data engineering and analytics, including work at Viasat and IIT Gandhinagar. I enjoy solving complex problems and turning ideas into reliable, usable solutions.</p>
+                </div>
+                <div class="tile">
+                    <h3>Experience</h3>
+                    <p>Viasat India and IIT Gandhinagar</p>
+                </div>
+                <div class="tile">
+                    <h3>Research</h3>
+                    <p><a href="https://ieeexplore.ieee.org/document/11233861" target="_blank" rel="noopener">IEEE publication</a> and <a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+                </div>
+                <div class="tile">
+                    <h3>Engineering</h3>
+                    <p>AI systems, data engineering and backend development</p>
+                </div>
+                <div class="tile">
+                    <h3>Education</h3>
+                    <p>B.Tech in Computer Science and Engineering, KIIT</p>
+                </div>
             </div>
         </div>
     </section>
@@ -104,6 +117,13 @@
                     <div class="project-badge">Featured</div>
                     <h3>Domain Tech Stack Enrichment Pipeline</h3>
                     <p>A data pipeline that processes HTTP Archive crawl data to identify website technologies, generate monthly domain-level technology snapshots and track technology changes over time.</p>
+                    <ol class="flow" aria-label="Pipeline stages">
+                        <li><span>Extract</span></li>
+                        <li><span>Normalize</span></li>
+                        <li><span>Validate</span></li>
+                        <li><span>Diff</span></li>
+                        <li><span>BigQuery</span></li>
+                    </ol>
                     <ul class="project-bullets">
                         <li>BigQuery extraction with domain normalization and aggregation</li>
                         <li>Monthly snapshots and technology-change detection</li>
@@ -129,7 +149,7 @@
                         <span class="tech-tag">pytest</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/domain-tech-stack-enrichment-pipeline" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://github.com/Rohit991371/domain-tech-stack-enrichment-pipeline" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -137,6 +157,13 @@
                     <div class="project-badge">Featured</div>
                     <h3>RTO Sahayak</h3>
                     <p>A multilingual AI assistant that helps citizens navigate RTO services through text and voice, with document understanding and grounded responses.</p>
+                    <ol class="flow" aria-label="Request stages">
+                        <li><span>Screen</span></li>
+                        <li><span>Route</span></li>
+                        <li><span>Retrieve</span></li>
+                        <li><span>Verify</span></li>
+                        <li><span>Answer</span></li>
+                    </ol>
                     <ul class="project-bullets">
                         <li>Multi-agent orchestration with LangGraph and MCP tools</li>
                         <li>Hybrid retrieval: pgvector and PostgreSQL full-text search, fused with Reciprocal Rank Fusion</li>
@@ -161,7 +188,7 @@
                         <span class="tech-tag">FastAPI</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/RTO-Sahayak" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://github.com/Rohit991371/RTO-Sahayak" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -182,8 +209,8 @@
                         <span class="tech-tag">Streamlit</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://insightflow-ai-gvrdyhnn2vpt8pufea2waa.streamlit.app/" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="https://github.com/Rohit991371/InsightFlow-AI" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://insightflow-ai-gvrdyhnn2vpt8pufea2waa.streamlit.app/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/Rohit991371/InsightFlow-AI" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -204,8 +231,8 @@
                         <span class="tech-tag">Deep Learning</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/Lungs-CT-scans-Classification" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://ieeexplore.ieee.org/document/11233861" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> IEEE Paper</a>
+                        <a href="https://github.com/Rohit991371/Lungs-CT-scans-Classification" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://ieeexplore.ieee.org/document/11233861" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fas fa-file-alt"></i> IEEE Paper</a>
                     </div>
                 </article>
 
@@ -218,7 +245,8 @@
         <div class="container">
             <h2 class="section-title">Experience</h2>
 
-                        <div class="experience-item">
+                        <div class="timeline">
+            <div class="experience-item">
                 <div class="experience-header">
                     <div>
                         <h3>Software Engineering Intern — Data &amp; Analytics</h3>
@@ -262,6 +290,7 @@
                 </ul>
             </div>
 
+            </div>
         </div>
     </section>
 
