@@ -221,13 +221,13 @@ img {
   border-radius: 10px;
   border: 1px solid transparent;
   font:
-      600 0.92rem "Inter",
-      sans-serif;
+    600 0.92rem "Inter",
+    sans-serif;
   text-decoration: none;
   cursor: pointer;
   transition:
-      background-color 0.2s,
-      border-color 0.2s;
+    background-color 0.2s,
+    border-color 0.2s;
 }
 .btn-primary {
   background: var(--accent);
@@ -295,8 +295,8 @@ img {
   border-radius: var(--radius);
   padding: 1.75rem;
   transition:
-      transform 0.2s,
-      border-color 0.2s;
+    transform 0.2s,
+    border-color 0.2s;
 }
 .project-card:hover {
   transform: translateY(-3px);
@@ -537,7 +537,7 @@ img {
 }
 @keyframes spin {
   to {
-      transform: rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 .blog-cta {
@@ -652,8 +652,8 @@ img {
   opacity: 0;
   transform: translateY(12px);
   transition:
-      opacity 0.4s ease-out,
-      transform 0.4s ease-out;
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
 }
 .reveal.visible {
   opacity: 1;
@@ -663,80 +663,130 @@ img {
 @media (max-width: 960px) {
   .bento,
   .skills-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tile-main {
-      grid-row: auto;
+    grid-row: auto;
   }
   .projects-grid,
   .contact-content {
-      grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
   .hero-container {
-      gap: 2rem;
+    gap: 2rem;
   }
 }
 @media (max-width: 768px) {
   .mobile-menu-btn {
-      display: block;
+    display: block;
   }
   .nav-links {
-      display: none;
+    display: none;
   }
   .nav-links.active {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      position: absolute;
-      top: var(--nav);
-      left: 0;
-      right: 0;
-      max-height: calc(100vh - var(--nav));
-      overflow-y: auto;
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      padding: 0.5rem 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: var(--nav);
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--nav));
+    overflow-y: auto;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1.5rem 1rem;
   }
   .nav-links.active a {
-      display: block;
-      padding: 0.85rem 0;
+    display: block;
+    padding: 0.85rem 0;
   }
   .hero-container {
-      grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
   .profile-img {
-      margin: 0;
-      max-width: 240px;
+    margin: 0;
+    max-width: 240px;
   }
   .section {
-      padding: 3.5rem 0;
+    padding: 3.5rem 0;
   }
 }
 @media (max-width: 520px) {
   .bento,
   .skills-grid,
   .blog-grid {
-      grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
   .tile-main {
-      grid-column: auto;
+    grid-column: auto;
   }
   .project-card,
   .contact-form {
-      padding: 1.25rem;
+    padding: 1.25rem;
   }
   .section-title {
-      font-size: 1.65rem;
+    font-size: 1.65rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
-      scroll-behavior: auto;
+    scroll-behavior: auto;
   }
   *,
   *::before,
   *::after {
-      animation: none !important;
-      transition: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Accessibility */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Form feedback */
+.field-error {
+  color: #fca5a5;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+.field-error:empty {
+  display: none;
+}
+.form-group [aria-invalid="true"] {
+  border-color: #fca5a5;
+}
+.form-status {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+.form-status.success {
+  color: #86efac;
+}
+.form-status.error {
+  color: #fca5a5;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+.hero-container picture {
+  display: block;
+}
+@media (max-width: 768px) {
+  .hero-container picture {
+    max-width: 240px;
   }
 }

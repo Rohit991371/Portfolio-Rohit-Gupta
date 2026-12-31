@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.rohitgupta1604.com.np/sitemap.xml

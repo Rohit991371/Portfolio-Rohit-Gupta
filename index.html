@@ -14,8 +14,8 @@
     <meta property="og:description" content="Explore Rohit Gupta's portfolio featuring AI engineering, multi-agent systems, data engineering, machine learning projects and research.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.rohitgupta1604.com.np/">
-    <meta property="og:image" content="https://www.rohitgupta1604.com.np/assets/Rohit3.jpg">
-    <meta name="twitter:image" content="https://www.rohitgupta1604.com.np/assets/Rohit3.jpg">
+    <meta property="og:image" content="https://www.rohitgupta1604.com.np/assets/og-image.jpg">
+    <meta name="twitter:image" content="https://www.rohitgupta1604.com.np/assets/og-image.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -25,15 +25,22 @@
     <meta name="theme-color" content="#0b0d12">
 
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.rohitgupta1604.com.np/#person", "name": "Rohit Gupta", "url": "https://www.rohitgupta1604.com.np/", "image": "https://www.rohitgupta1604.com.np/assets/profile.webp", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Kalinga Institute of Industrial Technology"}, "sameAs": ["https://github.com/Rohit991371", "https://www.linkedin.com/in/rohitgupta1604/", "https://scholar.google.com/citations?user=ipYkTk0AAAAJ", "https://medium.com/@rohit.gupta1604004"]}, {"@type": "WebSite", "name": "Rohit Gupta", "url": "https://www.rohitgupta1604.com.np/", "author": {"@id": "https://www.rohitgupta1604.com.np/#person"}}]}</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -49,11 +56,12 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-                <i class="fas fa-bars"></i>
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
+    <main id="main">
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-container">
@@ -68,13 +76,16 @@
                     <a href="./assets/Rohit%20Gupta.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View Resume</a>
                 </div>
                 <div class="profile-links">
-                    <a href="https://github.com/Rohit991371" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-<a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-<a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                    <a href="https://github.com/Rohit991371" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+<a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+<a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
                 </div>
             </div>
             <div class="hero-image">
-                <img src="assets/Rohit3.jpg" alt="Rohit Gupta — AI/ML Engineer" class="profile-img" width="964" height="1280">
+                <picture>
+                    <source srcset="assets/profile.webp" type="image/webp">
+                    <img src="assets/Rohit3.jpg" alt="Portrait of Rohit Gupta" class="profile-img" width="720" height="956" fetchpriority="high">
+                </picture>
             </div>
         </div>
     </section>
@@ -149,7 +160,7 @@
                         <span class="tech-tag">pytest</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/domain-tech-stack-enrichment-pipeline" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://github.com/Rohit991371/domain-tech-stack-enrichment-pipeline" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -188,7 +199,7 @@
                         <span class="tech-tag">FastAPI</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/RTO-Sahayak" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://github.com/Rohit991371/RTO-Sahayak" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -209,8 +220,8 @@
                         <span class="tech-tag">Streamlit</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://insightflow-ai-gvrdyhnn2vpt8pufea2waa.streamlit.app/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="https://github.com/Rohit991371/InsightFlow-AI" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://insightflow-ai-gvrdyhnn2vpt8pufea2waa.streamlit.app/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
+                        <a href="https://github.com/Rohit991371/InsightFlow-AI" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                     </div>
                 </article>
 
@@ -231,8 +242,8 @@
                         <span class="tech-tag">Deep Learning</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Rohit991371/Lungs-CT-scans-Classification" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://ieeexplore.ieee.org/document/11233861" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fas fa-file-alt"></i> IEEE Paper</a>
+                        <a href="https://github.com/Rohit991371/Lungs-CT-scans-Classification" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                        <a href="https://ieeexplore.ieee.org/document/11233861" target="_blank" rel="noopener" class="btn btn-secondary"><i class="fas fa-file-alt" aria-hidden="true"></i> IEEE Paper</a>
                     </div>
                 </article>
 
@@ -301,7 +312,7 @@
             <div class="skills-grid">
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <h3><i class="fas fa-code" aria-hidden="true"></i> Programming Languages</h3>
                     <div class="skill-list">
                         <span class="skill-item">Python</span>
                         <span class="skill-item">SQL</span>
@@ -310,7 +321,7 @@
                 </div>
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-robot"></i> AI &amp; LLM Engineering</h3>
+                    <h3><i class="fas fa-robot" aria-hidden="true"></i> AI &amp; LLM Engineering</h3>
                     <div class="skill-list">
                         <span class="skill-item">LangChain</span>
                         <span class="skill-item">LangGraph</span>
@@ -323,7 +334,7 @@
                 </div>
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-brain"></i> Machine Learning</h3>
+                    <h3><i class="fas fa-brain" aria-hidden="true"></i> Machine Learning</h3>
                     <div class="skill-list">
                         <span class="skill-item">TensorFlow</span>
                         <span class="skill-item">Keras</span>
@@ -335,7 +346,7 @@
                 </div>
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-chart-bar"></i> Data Engineering &amp; Analytics</h3>
+                    <h3><i class="fas fa-chart-bar" aria-hidden="true"></i> Data Engineering &amp; Analytics</h3>
                     <div class="skill-list">
                         <span class="skill-item">PostgreSQL</span>
                         <span class="skill-item">pgvector</span>
@@ -347,7 +358,7 @@
                 </div>
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-server"></i> Backend Development</h3>
+                    <h3><i class="fas fa-server" aria-hidden="true"></i> Backend Development</h3>
                     <div class="skill-list">
                         <span class="skill-item">FastAPI</span>
                         <span class="skill-item">SQLAlchemy</span>
@@ -355,7 +366,7 @@
                 </div>
 
                 <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools &amp; Infrastructure</h3>
+                    <h3><i class="fas fa-tools" aria-hidden="true"></i> Tools &amp; Infrastructure</h3>
                     <div class="skill-list">
                         <span class="skill-item">Docker</span>
                         <span class="skill-item">Git</span>
@@ -382,7 +393,7 @@
             </div>
             <div class="blog-cta">
                 <a href="https://medium.com/@rohit.gupta1604004" target="_blank" class="btn btn-secondary">
-                    <i class="fab fa-medium"></i> View All Articles on Medium
+                    <i class="fab fa-medium" aria-hidden="true"></i> View All Articles on Medium
                 </a>
             </div>
         </div>
@@ -394,23 +405,31 @@
             <h2 class="section-title">Get In Touch</h2>
             <div class="contact-content">
                 <div class="contact-form">
-                    <form id="contactForm">
+                    <form id="contactForm" novalidate>
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required placeholder="Your name">
+                            <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error" placeholder="Your name">
+                            <p class="field-error" id="name-error"></p>
                         </div>
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            <input type="email" id="email" name="email" required maxlength="150" autocomplete="email" aria-describedby="email-error" placeholder="your@email.com">
+                            <p class="field-error" id="email-error"></p>
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" required placeholder="What would you like to discuss?"></textarea>
+                            <textarea id="message" name="message" required maxlength="3000" aria-describedby="message-error" placeholder="What would you like to discuss?"></textarea>
+                            <p class="field-error" id="message-error"></p>
+                        </div>
+                        <div class="hp" aria-hidden="true">
+                            <label for="website">Leave this empty</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                         </div>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i>
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
                             Send Message
                         </button>
+                        <p class="form-status" id="formStatus" role="status"></p>
                     </form>
                 </div>
                 <div class="contact-info">
@@ -418,22 +437,22 @@
                     <p>Have an interesting problem to solve or an opportunity to discuss? I'd love to connect and explore how we can work together.</p>
                     <div class="contact-details">
                         <a href="mailto:rohit.gupta1604004@gmail.com" class="contact-detail-item">
-                            <i class="fas fa-envelope"></i>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
                             rohit.gupta1604004@gmail.com
                         </a>
                     </div>
                     <div class="social-links">
-                        <a href="https://github.com/Rohit991371" target="_blank" class="social-link" title="GitHub">
-                            <i class="fab fa-github"></i>
+                        <a href="https://github.com/Rohit991371" target="_blank" class="social-link" title="GitHub" aria-label="GitHub">
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
+                        <a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" class="social-link" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
                         </a>
-                        <a href="https://medium.com/@rohit.gupta1604004" target="_blank" class="social-link" title="Medium">
-                            <i class="fab fa-medium"></i>
+                        <a href="https://medium.com/@rohit.gupta1604004" target="_blank" class="social-link" title="Medium" aria-label="Medium">
+                            <i class="fab fa-medium" aria-hidden="true"></i>
                         </a>
                         <a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener" class="social-link" title="Google Scholar" aria-label="Google Scholar">
-                            <i class="fas fa-graduation-cap"></i>
+                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -442,25 +461,23 @@
     </section>
 
     
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="profile-links footer-links">
-                <a href="https://github.com/Rohit991371" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-<a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-<a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                <a href="https://medium.com/@rohit.gupta1604004" target="_blank" rel="noopener"><i class="fab fa-medium"></i> Medium</a>
+                <a href="https://github.com/Rohit991371" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+<a href="https://www.linkedin.com/in/rohitgupta1604/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+<a href="https://scholar.google.com/citations?user=ipYkTk0AAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar</a>
+                <a href="https://medium.com/@rohit.gupta1604004" target="_blank" rel="noopener"><i class="fab fa-medium" aria-hidden="true"></i> Medium</a>
             </div>
             <p>&copy; 2026 Rohit Gupta</p>
         </div>
     </footer>
     
-    <button onclick="topFunction()" id="myBtn" title="Back to top" aria-label="Back to top">&#8593;</button>
-    <script src="script.js"></script>
-    <script>
-        (function(){
-            emailjs.init('w8qe42-ktNFhTr5tT');
-        })();
-    </script>
+    <button id="myBtn" title="Back to top" aria-label="Back to top">&#8593;</button>
+    
+    
 </body>
 </html>
