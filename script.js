@@ -46,16 +46,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
   });
 });
 
-/* ─── Resume download ────────────────────────────────────────────────────────── */
-function downloadResume() {
-  const link = document.createElement('a');
-  link.href = './assets/Rohit Gupta.pdf';
-  link.download = 'Rohit_Gupta_Resume.pdf';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
 /* ─── Intersection Observer — scroll animations ──────────────────────────────── */
 const observerOptions = {
   threshold: 0.1,
@@ -302,7 +292,7 @@ if (skillsSection) skillsObserver.observe(skillsSection);
 function adjustAnimationsForDevice() {
   if (window.innerWidth <= 480) {
     document
-      .querySelectorAll('.hero-content h1, .hero-content p, .hero-buttons, .hero-eyebrow')
+      .querySelectorAll('.hero-content h1, .hero-content p, .hero-buttons, .profile-links, .hero-eyebrow')
       .forEach(function (el) {
         el.style.animation = 'none';
         el.style.opacity = '1';
